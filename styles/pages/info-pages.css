@@ -1,0 +1,133 @@
+/* الحاوية الرئيسية للصفحة */
+.wp-page-container {
+  max-width: 850px; /* عرض ضيق للقراءة المريحة (Typography Standard) */
+  margin: 100px auto;
+  padding: 0 25px;
+  direction: rtl;
+  line-height: 1.8;
+  color: #334155;
+  min-height: 60vh;
+}
+
+/* تنسيق العنوان الرئيسي القادم من ووردبريس */
+.wp-page-container h1 {
+  font-size: 2.8rem;
+  font-weight: 900;
+  color: #0f172a;
+  text-align: center;
+  margin-bottom: 50px;
+  position: relative;
+}
+
+/* تنسيق المحتوى الداخلي (المقالة) */
+.wp-page-content {
+  font-size: 1.1rem;
+}
+
+/* تنسيق العناوين الفرعية داخل المحتوى (H2, H3) */
+.wp-page-content h2, 
+.wp-page-content h3 {
+  color: #0f172a;
+  font-weight: 800;
+  margin-top: 40px;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* حركة الخط السماوي بجانب العناوين الفرعية */
+.wp-page-content h2::before {
+  content: "";
+  width: 4px;
+  height: 24px;
+  background: #e2e8f0; /* رمادي هادئ */
+  border-radius: 4px;
+  transition: background 0.3s ease;
+}
+
+/* الهوفر السماوي عند تمرير الماوس على العناوين */
+.wp-page-content h2:hover::before {
+  background: #38bdf8; /* اللون السماوي لهوية فرصتي */
+}
+
+/* تنسيق الفقرات النصية */
+.wp-page-content p {
+  margin-bottom: 20px;
+  color: #475569;
+}
+
+/* تنسيق الروابط القادمة من ووردبريس */
+.wp-page-content a {
+  color: #0f172a;
+  text-decoration: none;
+  font-weight: 700;
+  border-bottom: 1px dashed #cbd5e1;
+  transition: all 0.3s ease;
+}
+
+.wp-page-content a:hover {
+  color: #38bdf8;
+  border-bottom: 1px solid #38bdf8;
+  background-color: #f0f9ff;
+  padding: 0 4px;
+  border-radius: 4px;
+}
+
+/* تنسيق القوائم المنقطة والمرقمة */
+.wp-page-content ul, 
+.wp-page-content ol {
+  padding-right: 25px;
+  margin-bottom: 25px;
+}
+
+.wp-page-content li {
+  margin-bottom: 12px;
+}
+
+/* تحسين شكل النقاط (Bullets) */
+.wp-page-content ul li::marker {
+  color: #38bdf8;
+  font-weight: bold;
+}
+
+/* تنسيق الجداول (إذا كانت موجودة في السياسات) */
+.wp-page-content table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 30px 0;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid #f1f5f9;
+}
+
+.wp-page-content th {
+  background-color: #f8fafc;
+  padding: 15px;
+  text-align: right;
+  font-weight: 800;
+}
+
+.wp-page-content td {
+  padding: 15px;
+  border-top: 1px solid #f1f5f9;
+}
+
+/* تحسين الصور داخل المحتوى */
+.wp-page-content img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 12px;
+  margin: 20px 0;
+}
+
+/* تجاوب الجوال */
+@media (max-width: 768px) {
+  .wp-page-container {
+    margin: 60px auto;
+    padding: 0 20px;
+  }
+  .wp-page-container h1 {
+    font-size: 2rem;
+  }
+}

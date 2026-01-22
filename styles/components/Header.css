@@ -1,0 +1,160 @@
+.main-header {
+  background: #ffffff;
+  border-bottom: 1px solid rgba(242, 133, 109, 0.2);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  padding: 10px 0;
+}
+
+.header-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 15px;
+  position: relative;
+}
+
+.header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 60px;
+  gap: 20px;
+}
+
+.logo {
+  font-size: 24px;
+  font-weight: 800;
+  color: #0d0628; 
+  text-decoration: none;
+}
+
+.menu-toggle-btn, .icon-link, .mobile-search-btn {
+  color: #0d0628; 
+  background: none;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+}
+
+.right-section, .left-section {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.search-section.desktop-only {
+  flex: 1;
+  max-width: 600px;
+  display: block;
+}
+
+.search-wrapper {
+  position: relative;
+  display: flex;
+  width: 100%;
+}
+
+.search-input {
+  width: 100%;
+  padding: 10px 45px 10px 15px;
+  border-radius: 50px;
+  border: 1px solid #0d0628;
+  background-color: aliceblue;
+  color: #000000;
+  outline: none;
+}
+
+.search-submit-btn {
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: #0d0628;
+}
+
+.mobile-search-dropdown {
+  position: absolute;
+  top: 70px;
+  left: 0;
+  width: 100%;
+  background: #fff;
+  padding: 10px 15px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  display: none;
+}
+
+.mobile-search-dropdown.show {
+  display: block;
+}
+
+@media (min-width: 1025px) {
+  .mobile-search-btn { display: none !important; }
+}
+
+@media (max-width: 1024px) {
+  .search-section.desktop-only { display: none !important; }
+  .mobile-search-btn { display: flex; }
+}
+
+.cart-link { position: relative; }
+.cart-badge {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  background: #0d0628;
+  color: #ffffff;
+  font-size: 10px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+}
+
+.side-drawer {
+  position: fixed;
+  top: 0;
+  right: -320px;
+  width: 300px;
+  height: 100%;
+  background: #fff;
+  z-index: 2000;
+  transition: 0.3s ease;
+}
+.side-drawer.open { right: 0; }
+.drawer-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.5);
+  z-index: 1500;
+  display: none;
+}
+.drawer-overlay.active { display: block; }
+
+.drawer-header {
+  padding: 20px;
+  background: #0d0628;
+  color: #ffffff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* زر الإغلاق: أبيض وشفاف وبسيط جداً */
+.close-drawer {
+  background: none;
+  border: none;
+  color: #ffffff;
+  cursor: pointer;
+  display: flex;
+  padding: 0;
+}
