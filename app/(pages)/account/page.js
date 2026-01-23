@@ -28,7 +28,7 @@ export default async function AccountPage() {
 
       <section className="profile-section">
         <Image
-          src="/osama.png"
+          src="/logo.png"
           alt="Profile"
           width={120}
           height={120}
