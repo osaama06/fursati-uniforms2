@@ -1,0 +1,9 @@
+JWT_SECRET=@#Yt5$Dsdg6@!#dfghASD987
+WOO_URL=https://furssati.io
+WOO_CONSUMER_KEY=ck_ba4b047a91eee7e6070583b9279986ce89583789
+WOO_SECRET_KEY=cs_629bd3bed108b661152347fb3fe88930673f410f
+
+
+NEXT_PUBLIC_WOO_URL=https://www.fursatiuniforms.com/
+WT_SECRET=your-super-secret-key-minimum-32-characters-long
+NODE_ENV=development
