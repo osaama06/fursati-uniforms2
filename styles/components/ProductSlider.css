@@ -10,8 +10,7 @@
 /* الهيدر: يحتوي على العنوان والرابط */
 .slider-header {
   display: flex;
-  justify-content: space-between;
-  /* يوزع العنوان يمين والرابط يسار */
+  justify-content: space-between; /* يوزع العنوان يمين والرابط يسار */
   align-items: center;
   padding: 0 20px;
   margin-bottom: 15px;
@@ -21,8 +20,7 @@
 .slider-title {
   font-size: 22px;
   font-weight: 800;
-  color: #1B365D;
-  /* Navy Blue */
+  color: #1a1a1a;
   margin: 0;
   position: relative;
 }
@@ -32,20 +30,19 @@
   display: flex;
   align-items: center;
   gap: 4px;
-  color: #1B365D;
-  /* Navy Blue */
+  color: #555; /* لون هادئ */
   text-decoration: none;
   font-size: 14px;
   font-weight: 600;
   transition: all 0.3s ease;
-  padding: 5px 12px;
+  padding: 5px 10px;
   border-radius: 8px;
-  background-color: #f0f9ff;
+  background-color: #f9f9f9; /* خلفية خفيفة للزر */
 }
 
 .view-all-link:hover {
-  color: #162c4b;
-  background-color: #e0f2fe;
+  color: #000;
+  background-color: #f0f0f0;
 }
 
 /* حركة السهم عند التمرير */
@@ -54,8 +51,7 @@
 }
 
 .view-all-link:hover svg {
-  transform: translateX(-3px);
-  /* السهم يتحرك لليسار قليلاً */
+  transform: translateX(-3px); /* السهم يتحرك لليسار قليلاً */
 }
 
 /* منطقة السلايدر (المنتجات) */
@@ -66,7 +62,7 @@
   scroll-behavior: smooth;
   padding: 10px 20px;
   /* إخفاء السكرول بار */
-  scrollbar-width: none;
+  scrollbar-width: none; 
   -ms-overflow-style: none;
 }
 
@@ -74,7 +70,7 @@
   display: none;
 }
 
-.slider>* {
+.slider > * {
   flex: 0 0 auto;
 }
 
@@ -83,30 +79,12 @@
   .slider-title {
     font-size: 18px;
   }
-
+  
   .view-all-link {
     font-size: 13px;
   }
 
   .product-card {
-    min-width: 160px;
-    /* تحسين العرض على الجوال */
+    min-width: 160px; /* تحسين العرض على الجوال */
   }
-}
-
-/* Animation for smooth loading */
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.slider-container {
-  animation: fadeIn 0.6s ease-out forwards;
 }

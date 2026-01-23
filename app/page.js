@@ -1,8 +1,4 @@
 // app/page.js
-
-// ✅ حل مشكلة فيرسل: إجبار الصفحة على العمل كوضع ديناميكي لتجنب خطأ الـ Build
-export const dynamic = "force-dynamic";
-
 import BannerSlider from "./components/bannerslider/page";
 import ProductSlider from "./components/ProductSlider/page";
 import StoriesSlider from "./components/storiesSlider/page";
@@ -23,26 +19,20 @@ const getAuthHeader = () => {
 };
 
 // =============================
-// 🧠 Fetch Categories (Under ID: 59)
+// 🧠 Fetch Categories
 // =============================
-async function getHomeCategories() {
+async function getCategories() {
   try {
     const res = await fetch(
-      "https://furssati.io/wp-json/wc/v3/products/categories?per_page=100&hide_empty=false",
+      "https://furssati.io/wp-json/wc/v3/products/categories?per_page=20",
       {
         headers: { Authorization: `Basic ${getAuthHeader()}` },
-        // ✅ تم التغيير من 0 إلى 60 لتجنب مشاكل الـ Static Generation في فيرسل
-        next: { revalidate: 60 }, 
+        next: { revalidate: 3600 },
       }
     );
-
     if (!res.ok) return [];
     const data = await res.json();
-
-    // فلترة التصنيفات التابعة للأب 59 وترتيبها
-    return data
-      .filter((cat) => String(cat.parent) === "59")
-      .sort((a, b) => a.menu_order - b.menu_order);
+    return data.filter((cat) => cat.count > 0 && cat.slug !== "uncategorized");
   } catch (error) {
     console.error("Error fetching categories:", error);
     return [];
@@ -58,7 +48,26 @@ async function getProductsByCategoryId(categoryId) {
       `https://furssati.io/wp-json/wc/v3/products?category=${categoryId}&status=publish&per_page=10`,
       {
         headers: { Authorization: `Basic ${getAuthHeader()}` },
-        next: { revalidate: 60 }, // ✅ متناسق مع باقي الطلبات
+        next: { revalidate: 3600 },
+      }
+    );
+    if (!res.ok) return [];
+    return await res.json();
+  } catch (error) {
+    return [];
+  }
+}
+
+// =============================
+// 🧠 Fetch Best Selling Products
+// =============================
+async function getBestSellingProducts() {
+  try {
+    const res = await fetch(
+      `https://furssati.io/wp-json/wc/v3/products?orderby=popularity&order=desc&status=publish&per_page=10`,
+      {
+        headers: { Authorization: `Basic ${getAuthHeader()}` },
+        next: { revalidate: 3600 },
       }
     );
     if (!res.ok) return [];
@@ -74,25 +83,33 @@ async function getProductsByCategoryId(categoryId) {
 export const metadata = {
   title: "فرصتي | تسوق جميع منتجات الزي الموحد",
   description:
-    "متجر فرصتي للزي الموحد الطبي والمدرسي. سكراب طبي، مريول مدرسي، لابكوت، زي موحد بجودة عالية وأسعار منافسة.",
+    "متجر فرصتي للزي الموحد الطبي والمدرسي. سكراب طبي، مريول مدرسي، لابكوت، زي موحد بجودة عالية وأسعار منافسة مع توصيل لجميع مدن السعودية.",
+  keywords:
+    "زي مدرسي, سكراب طبي, مريول, لابكوت, زي موحد, فرصتي, ملابس طبية, ملابس مدرسية, زي موحد السعودية",
   openGraph: {
     title: "Fursati | متجر فرصتي للزي الموحد",
     description: "متجر فرصتي للزي الموحد الطبي والمدرسي بجودة عالية وأسعار منافسة.",
     url: "https://fursatiuniforms.com",
     siteName: "Fursati Uniforms",
+    images: [{ url: "https://fursatiuniforms.com/og-image.jpg", width: 1200, height: 630 }],
     locale: "ar_SA",
     type: "website",
   },
+  alternates: { canonical: "https://fursatiuniforms.com" },
+  robots: { index: true, follow: true },
 };
 
 // =============================
 // 🏠 Homepage Component
 // =============================
 export default async function Home() {
-  // 1. جلب أقسام الهوم فقط
-  const categories = await getHomeCategories();
+  // 1. Fetch Categories and Best Sellers in parallel
+  const [categories, bestSellers] = await Promise.all([
+    getCategories(),
+    getBestSellingProducts(),
+  ]);
 
-  // 2. جلب منتجات كل قسم بالتوازي لسرعة الأداء
+  // 2. Fetch products for each category in parallel
   const sliders = await Promise.all(
     categories.map(async (category) => {
       const products = await getProductsByCategoryId(category.id);
@@ -100,13 +117,21 @@ export default async function Home() {
     })
   );
 
-  // Schema Config
+  // =============================
+  // 🧠 Schema Config
+  // =============================
   const siteConfig = {
     name: "Fursati",
     alternateName: "فرصتي",
     url: "https://fursatiuniforms.com",
     logo: "https://fursatiuniforms.com/logo.png",
+    image: "https://fursatiuniforms.com/logo.png",
     description: "متجر فرصتي للزي الموحد الطبي والمدرسي في السعودية.",
+    socialLinks: [
+      "https://twitter.com/fursatiuniforms",
+      "https://instagram.com/fursatiuniforms",
+      "https://tiktok.com/@fursatiuniforms",
+    ],
   };
 
   const organizationSchema = generateOrganizationSchema(siteConfig);
@@ -114,6 +139,7 @@ export default async function Home() {
 
   return (
     <>
+      {/* ✅ SEO Schemas */}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={renderSchema(organizationSchema)}
@@ -124,10 +150,21 @@ export default async function Home() {
       />
 
       <main>
-        {/* السلايدر الرئيسي في الأعلى */}
+        {/* 1. Hero Section */}
         <BannerSlider />
         
-        {/* عرض أقسام الهوم الديناميكية */}
+        {/* 2. Stories Section */}
+        {/* <StoriesSlider /> */}
+
+        {/* 3. Best Sellers Section (Featured First) */}
+        {bestSellers.length > 0 && (
+          <ProductSlider
+            category={{ name: "الأكثر مبيعاً ✨", id: "best-sellers" }}
+            products={bestSellers}
+          />
+        )}
+
+        {/* 4. Dynamic Category Sections */}
         {sliders.map(({ category, products }) =>
           products.length > 0 ? (
             <ProductSlider
